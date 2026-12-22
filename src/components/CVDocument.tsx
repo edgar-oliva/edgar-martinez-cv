@@ -167,15 +167,7 @@ const CVDocument = () => (
                     </View>
                     <View style={styles.bulletPoint}>
                         <Text style={styles.bullet}>•</Text>
-                        <Text style={styles.bulletText}>Documented the impact-assessment process as a step-by-step guide so the analysis can be repeated consistently across categories.</Text>
-                    </View>
-                    <View style={styles.bulletPoint}>
-                        <Text style={styles.bullet}>•</Text>
-                        <Text style={styles.bulletText}>Co-developed AI-assisted HTML dashboards, used by and presented to senior leadership, that consolidate annual sales and share of market for every tobacco and nicotine category (traditional oral, cigarettes, modern oral and vapor), with competitor benchmarking.</Text>
-                    </View>
-                    <View style={styles.bulletPoint}>
-                        <Text style={styles.bullet}>•</Text>
-                        <Text style={styles.bulletText}>Delivered executive-level insight now used across Forecasting, Trade Marketing, Logistics and Supply Chain, tracking performance and price movements at national, industry, state, brand and product-line level with year-to-date, monthly and weekly views.</Text>
+                        <Text style={styles.bulletText}>Co-developed AI-assisted HTML dashboards, used by and presented to senior leadership, that consolidate annual sales and share of market with competitor benchmarking, delivering executive-level insight now used across Forecasting, Trade Marketing, Logistics and Supply Chain on performance and price movements at national, industry, state, brand and product-line level, with year-to-date, monthly and weekly views.</Text>
                     </View>
                 </View>
 

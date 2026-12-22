@@ -34,9 +34,7 @@ const experiences = [
             'Deliver scenario simulation analyses and strategic insights to Sr Directors across multiple areas and markets to support long-term business planning.',
             'Collaborate cross-functionally to align volume projections with commercial strategy and market dynamics.',
             'Estimate the volume impact of market events, such as tax changes, proposed regulations and competitor product launches, using price elasticity and scenario assumptions, and deliver results to Forecasting and Finance.',
-            'Documented the impact-assessment process as a step-by-step guide so the analysis can be repeated consistently across categories.',
-            'Co-developed AI-assisted HTML dashboards, used by and presented to senior leadership, that consolidate annual sales and share of market for every tobacco and nicotine category (traditional oral, cigarettes, modern oral and vapor), with competitor benchmarking.',
-            'Delivered executive-level insight now used across Forecasting, Trade Marketing, Logistics and Supply Chain, tracking performance and price movements at national, industry, state, brand and product-line level with year-to-date, monthly and weekly views.',
+            'Co-developed AI-assisted HTML dashboards, used by and presented to senior leadership, that consolidate annual sales and share of market with competitor benchmarking, delivering executive-level insight now used across Forecasting, Trade Marketing, Logistics and Supply Chain on performance and price movements at national, industry, state, brand and product-line level, with year-to-date, monthly and weekly views.',
         ],
     },
     {
