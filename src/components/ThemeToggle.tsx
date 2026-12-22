@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { inkTransition } from '../lib/ink-transition';
 import { IconSwap } from './ui/icon-swap';
 
 export default function ThemeToggle() {
@@ -11,19 +12,23 @@ export default function ThemeToggle() {
         return false;
     });
 
-    useEffect(() => {
-        if (isDark) {
-            document.documentElement.classList.add('dark');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-            localStorage.setItem('theme', 'light');
-        }
-    }, [isDark]);
+    const apply = (dark: boolean) => {
+        document.documentElement.classList.toggle('dark', dark);
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+    };
+
+    useEffect(() => apply(isDark), [isDark]);
+
+    // The class changes inside the update, so the browser captures the new theme
+    const toggle = (button: Element) =>
+        inkTransition(button, () => {
+            apply(!isDark);
+            setIsDark(!isDark);
+        });
 
     return (
         <button
-            onClick={() => setIsDark(!isDark)}
+            onClick={(e) => toggle(e.currentTarget)}
             className="flex p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors"
             aria-label="Toggle theme"
         >

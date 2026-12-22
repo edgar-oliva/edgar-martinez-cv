@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Mail, Linkedin, Briefcase, Code2, User, Zap, ChevronDown } from 'lucide-react';
 import DownloadCVButton from './components/DownloadCVButton';
 import Navigation from './components/Navigation';
+import SkillsCarousel from './components/SkillsCarousel';
 import { FlipText } from './components/ui/flip-text';
 import { MaskedReveal, MaskedTitle } from './components/ui/mask-reveal';
 import { GlowingEffect } from './components/ui/glowing-effect';
@@ -308,101 +309,8 @@ function App() {
                         <MaskedTitle>Skills</MaskedTitle>
                     </motion.div>
 
-                    <motion.div
-                        className="stage-focus grid grid-cols-1 md:grid-cols-2 gap-6"
-                        variants={stagger}
-                    >
-                        {/* Digital Transformation & Data Analytics */}
-                        <motion.div
-                            {...item}
-                            className="relative bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl rounded-xl p-6 shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-slate-200/50 dark:border-white/[0.06] hover:shadow-xl transition-shadow"
-                        >
-                            <GlowingEffect disabled={false} spread={30} blur={0} borderWidth={1} />
-                            <h5 className="font-bold text-gray-900 dark:text-white text-lg mb-4 flex items-center gap-2">
-                                <div className="w-1 h-6 bg-gradient-to-b from-blue-700 to-slate-700 rounded-full" />
-                                Digital Transformation & Data Analytics
-                            </h5>
-                            <motion.div className="flex flex-wrap gap-2" variants={stagger}>
-                                {['Artificial Intelligence (AI)', 'Python', 'Power BI', 'Power Query', 'SQL', 'Data Analysis', 'Excel Automation', 'Data Visualization', 'AI-assisted HTML Dashboards'].map((skill) => (
-                                    <motion.span
-                                        key={skill}
-                                        variants={fadeUp}
-                                        className="px-3 py-1 text-sm font-medium rounded-md border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-400 hover:border-blue-400 hover:text-blue-400 transition-colors duration-150 cursor-default"
-                                    >
-                                        {skill}
-                                    </motion.span>
-                                ))}
-                            </motion.div>
-                        </motion.div>
-
-                        {/* Business Tools & Platforms */}
-                        <motion.div
-                            {...item}
-                            className="relative bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl rounded-xl p-6 shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-slate-200/50 dark:border-white/[0.06] hover:shadow-xl transition-shadow"
-                        >
-                            <GlowingEffect disabled={false} spread={30} blur={0} borderWidth={1} />
-                            <h5 className="font-bold text-gray-900 dark:text-white text-lg mb-4 flex items-center gap-2">
-                                <div className="w-1 h-6 bg-gradient-to-b from-slate-600 to-gray-600 rounded-full" />
-                                Business Tools & Platforms
-                            </h5>
-                            <motion.div className="flex flex-wrap gap-2" variants={stagger}>
-                                {['Salesforce', 'SAP', 'Kinaxis', 'MicroStrategy'].map((skill) => (
-                                    <motion.span
-                                        key={skill}
-                                        variants={fadeUp}
-                                        className="px-3 py-1 text-sm font-medium rounded-md border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-400 hover:border-blue-400 hover:text-blue-400 transition-colors duration-150 cursor-default"
-                                    >
-                                        {skill}
-                                    </motion.span>
-                                ))}
-                            </motion.div>
-                        </motion.div>
-
-                        {/* Forecasting & Planning */}
-                        <motion.div
-                            {...item}
-                            className="relative bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl rounded-xl p-6 shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-slate-200/50 dark:border-white/[0.06] hover:shadow-xl transition-shadow md:col-span-2"
-                        >
-                            <GlowingEffect disabled={false} spread={30} blur={0} borderWidth={1} />
-                            <h5 className="font-bold text-gray-900 dark:text-white text-lg mb-4 flex items-center gap-2">
-                                <div className="w-1 h-6 bg-gradient-to-b from-slate-600 to-gray-600 rounded-full" />
-                                Forecasting & Planning
-                            </h5>
-                            <motion.div className="flex flex-wrap gap-2" variants={stagger}>
-                                {['Demand Forecasting', 'Scenario Planning', 'Price Elasticity Analysis', 'Market Impact Assessment', 'Market Share & Competitive Analysis'].map((skill) => (
-                                    <motion.span
-                                        key={skill}
-                                        variants={fadeUp}
-                                        className="px-3 py-1 text-sm font-medium rounded-md border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-400 hover:border-blue-400 hover:text-blue-400 transition-colors duration-150 cursor-default"
-                                    >
-                                        {skill}
-                                    </motion.span>
-                                ))}
-                            </motion.div>
-                        </motion.div>
-
-                        {/* Languages */}
-                        <motion.div
-                            {...item}
-                            className="relative bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl rounded-xl p-6 shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-slate-200/50 dark:border-white/[0.06] hover:shadow-xl transition-shadow md:col-span-2"
-                        >
-                            <GlowingEffect disabled={false} spread={40} blur={0} borderWidth={1} />
-                            <h5 className="font-bold text-gray-900 dark:text-white text-lg mb-4 flex items-center gap-2">
-                                <div className="w-1 h-6 bg-gradient-to-b from-gray-600 to-slate-800 rounded-full" />
-                                Languages
-                            </h5>
-                            <motion.div className="flex flex-wrap gap-2" variants={stagger}>
-                                {['English (C2)', 'Spanish (Native)'].map((lang) => (
-                                    <motion.span
-                                        key={lang}
-                                        variants={fadeUp}
-                                        className="px-3 py-1 text-sm font-medium rounded-md border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-400 hover:border-blue-400 hover:text-blue-400 transition-colors duration-150 cursor-default"
-                                    >
-                                        {lang}
-                                    </motion.span>
-                                ))}
-                            </motion.div>
-                        </motion.div>
+                    <motion.div {...item}>
+                        <SkillsCarousel />
                     </motion.div>
                 </motion.section>
 
