@@ -33,6 +33,10 @@ const experiences = [
             'Develop and manage demand forecasts for multiple US brands, providing insights on product volume behavior from the current year and up to 5 years ahead.',
             'Deliver scenario simulation analyses and strategic insights to Sr Directors across multiple areas and markets to support long-term business planning.',
             'Collaborate cross-functionally to align volume projections with commercial strategy and market dynamics.',
+            'Estimate the volume impact of market events, such as tax changes, proposed regulations and competitor product launches, using price elasticity and scenario assumptions, and deliver results to Forecasting and Finance.',
+            'Documented the impact-assessment process as a step-by-step guide so the analysis can be repeated consistently across categories.',
+            'Co-developed AI-assisted HTML dashboards, used by the VP of Forecasting and presented to the CFO, that consolidate annual sales and share of market for every tobacco and nicotine category (traditional oral, cigarettes, modern oral and vapor), with competitor benchmarking.',
+            'Delivered executive-level insight now used across Forecasting, Trade Marketing, Logistics and Supply Chain, tracking performance and price movements at national, industry, state, brand and product-line level with year-to-date, monthly and weekly views.',
         ],
     },
     {
@@ -368,7 +372,7 @@ function App() {
                                 Digital Transformation & Data Analytics
                             </h5>
                             <motion.div className="flex flex-wrap gap-2" variants={stagger}>
-                                {['Artificial Intelligence (AI)', 'Python', 'Power BI', 'Power Query', 'SQL', 'Data Analysis', 'Excel Automation'].map((skill) => (
+                                {['Artificial Intelligence (AI)', 'Python', 'Power BI', 'Power Query', 'SQL', 'Data Analysis', 'Excel Automation', 'Data Visualization', 'AI-assisted HTML Dashboards'].map((skill) => (
                                     <motion.span
                                         key={skill}
                                         variants={fadeUp}
@@ -392,6 +396,29 @@ function App() {
                             </h5>
                             <motion.div className="flex flex-wrap gap-2" variants={stagger}>
                                 {['Salesforce', 'SAP', 'Kinaxis', 'MicroStrategy'].map((skill) => (
+                                    <motion.span
+                                        key={skill}
+                                        variants={fadeUp}
+                                        className="px-3 py-1 text-sm font-medium rounded-md border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-400 hover:border-blue-400 hover:text-blue-400 transition-colors duration-150 cursor-default"
+                                    >
+                                        {skill}
+                                    </motion.span>
+                                ))}
+                            </motion.div>
+                        </motion.div>
+
+                        {/* Forecasting & Planning */}
+                        <motion.div
+                            {...item}
+                            className="relative bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl rounded-xl p-6 shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-slate-200/50 dark:border-white/[0.06] hover:shadow-xl transition-shadow md:col-span-2"
+                        >
+                            <GlowingEffect disabled={false} spread={30} blur={0} borderWidth={1} />
+                            <h5 className="font-bold text-gray-900 dark:text-white text-lg mb-4 flex items-center gap-2">
+                                <div className="w-1 h-6 bg-gradient-to-b from-slate-600 to-gray-600 rounded-full" />
+                                Forecasting & Planning
+                            </h5>
+                            <motion.div className="flex flex-wrap gap-2" variants={stagger}>
+                                {['Demand Forecasting', 'Scenario Planning', 'Price Elasticity Analysis', 'Market Impact Assessment', 'Market Share & Competitive Analysis'].map((skill) => (
                                     <motion.span
                                         key={skill}
                                         variants={fadeUp}

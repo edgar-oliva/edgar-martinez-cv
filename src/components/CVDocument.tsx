@@ -161,6 +161,22 @@ const CVDocument = () => (
                         <Text style={styles.bullet}>•</Text>
                         <Text style={styles.bulletText}>Collaborate cross-functionally to align volume projections with commercial strategy and market dynamics.</Text>
                     </View>
+                    <View style={styles.bulletPoint}>
+                        <Text style={styles.bullet}>•</Text>
+                        <Text style={styles.bulletText}>Estimate the volume impact of market events, such as tax changes, proposed regulations and competitor product launches, using price elasticity and scenario assumptions, and deliver results to Forecasting and Finance.</Text>
+                    </View>
+                    <View style={styles.bulletPoint}>
+                        <Text style={styles.bullet}>•</Text>
+                        <Text style={styles.bulletText}>Documented the impact-assessment process as a step-by-step guide so the analysis can be repeated consistently across categories.</Text>
+                    </View>
+                    <View style={styles.bulletPoint}>
+                        <Text style={styles.bullet}>•</Text>
+                        <Text style={styles.bulletText}>Co-developed AI-assisted HTML dashboards, used by the VP of Forecasting and presented to the CFO, that consolidate annual sales and share of market for every tobacco and nicotine category (traditional oral, cigarettes, modern oral and vapor), with competitor benchmarking.</Text>
+                    </View>
+                    <View style={styles.bulletPoint}>
+                        <Text style={styles.bullet}>•</Text>
+                        <Text style={styles.bulletText}>Delivered executive-level insight now used across Forecasting, Trade Marketing, Logistics and Supply Chain, tracking performance and price movements at national, industry, state, brand and product-line level with year-to-date, monthly and weekly views.</Text>
+                    </View>
                 </View>
 
                 {/* Job 2 */}
@@ -227,17 +243,22 @@ const CVDocument = () => (
             </View>
 
             {/* Skills */}
-            <View style={styles.section}>
+            <View style={styles.section} wrap={false}>
                 <Text style={styles.sectionTitle}>Skills</Text>
 
                 <View style={styles.skillGroup}>
                     <Text style={styles.skillTitle}>Digital Transformation & Data Analytics</Text>
-                    <Text style={styles.skillText}>Artificial Intelligence (AI), Python, Power BI, Power Query, SQL, Data Analysis, Excel Automation</Text>
+                    <Text style={styles.skillText}>Artificial Intelligence (AI), Python, Power BI, Power Query, SQL, Data Analysis, Excel Automation, Data Visualization, AI-assisted HTML Dashboards</Text>
                 </View>
 
                 <View style={styles.skillGroup}>
                     <Text style={styles.skillTitle}>Business Tools & Platforms</Text>
                     <Text style={styles.skillText}>Salesforce, SAP, Project Management, Process Automation</Text>
+                </View>
+
+                <View style={styles.skillGroup}>
+                    <Text style={styles.skillTitle}>Forecasting & Planning</Text>
+                    <Text style={styles.skillText}>Demand Forecasting, Scenario Planning, Price Elasticity Analysis, Market Impact Assessment, Market Share & Competitive Analysis</Text>
                 </View>
 
                 <View style={styles.skillGroup}>
