@@ -5,12 +5,13 @@ import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
 
 const styles = StyleSheet.create({
     page: {
-        padding: 40,
+        paddingVertical: 28,
+        paddingHorizontal: 36,
         fontFamily: 'Helvetica',
         backgroundColor: '#FFFFFF',
     },
     header: {
-        marginBottom: 20,
+        marginBottom: 12,
         borderBottomWidth: 1,
         borderBottomColor: '#1e293b', // slate-800
         paddingBottom: 10,
@@ -36,7 +37,7 @@ const styles = StyleSheet.create({
         color: '#64748b', // slate-500
     },
     section: {
-        marginBottom: 15,
+        marginBottom: 9,
     },
     sectionTitle: {
         fontSize: 11,
@@ -44,12 +45,12 @@ const styles = StyleSheet.create({
         color: '#1e293b', // slate-800
         borderBottomWidth: 0.5,
         borderBottomColor: '#cbd5e1', // slate-300
-        marginBottom: 8,
+        marginBottom: 5,
         paddingBottom: 2,
         textTransform: 'uppercase',
     },
     jobContainer: {
-        marginBottom: 10,
+        marginBottom: 7,
     },
     jobHeader: {
         flexDirection: 'row',
@@ -84,26 +85,25 @@ const styles = StyleSheet.create({
         fontSize: 9,
         color: '#334155', // slate-700
         flex: 1,
-        lineHeight: 1.4,
+        lineHeight: 1.3,
     },
     skillGroup: {
-        marginBottom: 6,
+        marginBottom: 4,
     },
     skillTitle: {
         fontSize: 9,
         fontWeight: 'bold',
         color: '#1e293b', // slate-800
-        marginBottom: 2,
     },
     skillText: {
         fontSize: 9,
         color: '#334155', // slate-700
-        lineHeight: 1.4,
+        lineHeight: 1.3,
     },
     summaryText: {
         fontSize: 9,
         color: '#334155', // slate-700
-        lineHeight: 1.4,
+        lineHeight: 1.3,
         marginBottom: 4,
     },
 });
@@ -145,7 +145,7 @@ const CVDocument = () => (
                     <View style={styles.jobHeader}>
                         <View>
                             <Text style={styles.jobTitle}>Demand Planning Executive</Text>
-                            <Text style={styles.company}>British American Tobacco | Accenture</Text>
+                            <Text style={styles.company}>British American Tobacco | Accenture Acquisition</Text>
                         </View>
                         <Text style={styles.date}>Feb 2026 - Current</Text>
                     </View>
@@ -171,7 +171,7 @@ const CVDocument = () => (
                     </View>
                     <View style={styles.bulletPoint}>
                         <Text style={styles.bullet}>•</Text>
-                        <Text style={styles.bulletText}>Co-developed AI-assisted HTML dashboards, used by the VP of Forecasting and presented to the CFO, that consolidate annual sales and share of market for every tobacco and nicotine category (traditional oral, cigarettes, modern oral and vapor), with competitor benchmarking.</Text>
+                        <Text style={styles.bulletText}>Co-developed AI-assisted HTML dashboards, used by and presented to senior leadership, that consolidate annual sales and share of market for every tobacco and nicotine category (traditional oral, cigarettes, modern oral and vapor), with competitor benchmarking.</Text>
                     </View>
                     <View style={styles.bulletPoint}>
                         <Text style={styles.bullet}>•</Text>
@@ -194,7 +194,7 @@ const CVDocument = () => (
                     </View>
                     <View style={styles.bulletPoint}>
                         <Text style={styles.bullet}>•</Text>
-                        <Text style={styles.bulletText}>Developed Power BI dashboards integrating Salesforce data to track field activity and material performance.</Text>
+                        <Text style={styles.bulletText}>Developed Power BI dashboards integrating Salesforce data to track field activity and material performance, delivering actionable insights for key stakeholders.</Text>
                     </View>
                     <View style={styles.bulletPoint}>
                         <Text style={styles.bullet}>•</Text>
@@ -221,7 +221,7 @@ const CVDocument = () => (
                     </View>
                     <View style={styles.bulletPoint}>
                         <Text style={styles.bullet}>•</Text>
-                        <Text style={styles.bulletText}>Work Alongside the Operations Field to Support Regional and Strategic Accounts in the US.</Text>
+                        <Text style={styles.bulletText}>Work alongside the Operations Field to support Regional and Strategic Accounts in the US.</Text>
                     </View>
                     <View style={styles.bulletPoint}>
                         <Text style={styles.bullet}>•</Text>
@@ -247,23 +247,31 @@ const CVDocument = () => (
                 <Text style={styles.sectionTitle}>Skills</Text>
 
                 <View style={styles.skillGroup}>
-                    <Text style={styles.skillTitle}>Digital Transformation & Data Analytics</Text>
-                    <Text style={styles.skillText}>Artificial Intelligence (AI), Python, Power BI, Power Query, SQL, Data Analysis, Excel Automation, Data Visualization, AI-assisted HTML Dashboards</Text>
+                    <Text style={styles.skillText}>
+                        <Text style={styles.skillTitle}>Digital Transformation & Data Analytics: </Text>
+                        Artificial Intelligence (AI), Python, Power BI, Power Query, SQL, Data Analysis, Excel Automation, Data Visualization, AI-assisted HTML Dashboards
+                    </Text>
                 </View>
 
                 <View style={styles.skillGroup}>
-                    <Text style={styles.skillTitle}>Business Tools & Platforms</Text>
-                    <Text style={styles.skillText}>Salesforce, SAP, Project Management, Process Automation</Text>
+                    <Text style={styles.skillText}>
+                        <Text style={styles.skillTitle}>Business Tools & Platforms: </Text>
+                        Salesforce, SAP, Kinaxis, MicroStrategy
+                    </Text>
                 </View>
 
                 <View style={styles.skillGroup}>
-                    <Text style={styles.skillTitle}>Forecasting & Planning</Text>
-                    <Text style={styles.skillText}>Demand Forecasting, Scenario Planning, Price Elasticity Analysis, Market Impact Assessment, Market Share & Competitive Analysis</Text>
+                    <Text style={styles.skillText}>
+                        <Text style={styles.skillTitle}>Forecasting & Planning: </Text>
+                        Demand Forecasting, Scenario Planning, Price Elasticity Analysis, Market Impact Assessment, Market Share & Competitive Analysis
+                    </Text>
                 </View>
 
                 <View style={styles.skillGroup}>
-                    <Text style={styles.skillTitle}>Languages</Text>
-                    <Text style={styles.skillText}>English (C2), Spanish (Native)</Text>
+                    <Text style={styles.skillText}>
+                        <Text style={styles.skillTitle}>Languages: </Text>
+                        English (C2), Spanish (Native)
+                    </Text>
                 </View>
             </View>
         </Page>
