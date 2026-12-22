@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ThemeToggle from './ThemeToggle';
+import { IconSwap } from './ui/icon-swap';
 
 const navItems = [
     { id: 'about', label: 'About' },
@@ -53,7 +54,22 @@ const Navigation = () => {
     }, []);
 
     return (
-        // Slide down on mount
+        <>
+        {/* Dims the page behind the mobile menu. It sits outside the header,
+            whose backdrop-filter would otherwise confine a fixed child. */}
+        <AnimatePresence>
+            {isMenuOpen && (
+                <motion.div
+                    className="md:hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    onClick={() => setIsMenuOpen(false)}
+                />
+            )}
+        </AnimatePresence>
+        {/* Slide down on mount */}
         <motion.header
             className="fixed w-full top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 shadow-sm"
             initial={{ y: -64, opacity: 0 }}
@@ -118,34 +134,12 @@ const Navigation = () => {
                         <ThemeToggle />
                         <button
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
-                            className="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
+                            className="flex p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
                             aria-label="Toggle menu"
                         >
-                            <AnimatePresence mode="wait" initial={false}>
-                                {isMenuOpen ? (
-                                    <motion.span
-                                        key="close"
-                                        initial={{ rotate: -90, opacity: 0 }}
-                                        animate={{ rotate: 0, opacity: 1 }}
-                                        exit={{ rotate: 90, opacity: 0 }}
-                                        transition={{ duration: 0.15 }}
-                                        className="block"
-                                    >
-                                        <X className="w-6 h-6" />
-                                    </motion.span>
-                                ) : (
-                                    <motion.span
-                                        key="menu"
-                                        initial={{ rotate: 90, opacity: 0 }}
-                                        animate={{ rotate: 0, opacity: 1 }}
-                                        exit={{ rotate: -90, opacity: 0 }}
-                                        transition={{ duration: 0.15 }}
-                                        className="block"
-                                    >
-                                        <Menu className="w-6 h-6" />
-                                    </motion.span>
-                                )}
-                            </AnimatePresence>
+                            <IconSwap id={isMenuOpen ? 'close' : 'menu'}>
+                                {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                            </IconSwap>
                         </button>
                     </div>
                 </div>
@@ -162,10 +156,6 @@ const Navigation = () => {
                         transition={{ duration: 0.22, ease: 'easeOut' }}
                         className="md:hidden overflow-hidden"
                     >
-                        <div
-                            className="fixed inset-0 top-16 bg-black/40 backdrop-blur-sm z-[-1]"
-                            onClick={() => setIsMenuOpen(false)}
-                        />
                         <nav className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 shadow-lg">
                             <div className="px-4 py-4 space-y-1">
                                 {navItems.map((item, i) => (
@@ -190,6 +180,7 @@ const Navigation = () => {
                 )}
             </AnimatePresence>
         </motion.header>
+        </>
     );
 };
 

@@ -22,6 +22,17 @@
   100% { background-position: 0% 50%; }
 }
 
+/* Hovering one card steps the others back. Uses filter only, because
+   framer-motion already controls opacity and transform on these cards. */
+@media (hover: hover) and (pointer: fine) {
+  .stage-focus > * {
+    transition: filter 0.3s ease-out 0.08s;
+  }
+  .stage-focus:has(> :hover) > :not(:hover) {
+    filter: opacity(0.5) blur(1.5px);
+  }
+}
+
 /* Respect user's motion preference */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

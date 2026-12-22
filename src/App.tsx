@@ -1,9 +1,10 @@
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { useState } from 'react';
-import { Mail, Linkedin, Briefcase, Code2, Download, User, Zap, ChevronDown } from 'lucide-react';
-import { PDFDownloadLink } from '@react-pdf/renderer';
-import CVDocument from './components/CVDocument';
+import { Mail, Linkedin, Briefcase, Code2, User, Zap, ChevronDown } from 'lucide-react';
+import DownloadCVButton from './components/DownloadCVButton';
 import Navigation from './components/Navigation';
+import { FlipText } from './components/ui/flip-text';
+import { MaskedReveal, MaskedTitle } from './components/ui/mask-reveal';
 import { GlowingEffect } from './components/ui/glowing-effect';
 import { Component as RotatingText } from './components/ui/rotating-text';
 import { Typewriter } from './components/ui/typewriter';
@@ -81,44 +82,9 @@ function SectionDivider() {
 }
 
 // ── App ──────────────────────────────────────────────────────────────────────
-// ── Flip text animation (letter-by-letter reveal on hover) ──────────────────
-const FlipText = ({ text, isHovered, hoverColor = '#FFFFFF' }: { text: string; isHovered: boolean; hoverColor?: string }) => (
-    <span style={{ position: 'relative', display: 'inline-block', overflow: 'hidden', verticalAlign: 'top' }}>
-        <span style={{ display: 'block' }}>
-            {text.split('').map((letter, i) => (
-                <span
-                    key={`o-${i}`}
-                    style={{
-                        display: 'inline-block',
-                        transform: isHovered ? 'translateY(-100%)' : 'translateY(0)',
-                        transition: `transform 0.25s ease-in-out ${0.025 * i}s`,
-                    }}
-                >
-                    {letter === ' ' ? '\u00A0' : letter}
-                </span>
-            ))}
-        </span>
-        <span style={{ position: 'absolute', top: 0, left: 0, right: 0, display: 'block', color: hoverColor }}>
-            {text.split('').map((letter, i) => (
-                <span
-                    key={`h-${i}`}
-                    style={{
-                        display: 'inline-block',
-                        transform: isHovered ? 'translateY(0)' : 'translateY(100%)',
-                        transition: `transform 0.25s ease-in-out ${0.025 * i}s`,
-                    }}
-                >
-                    {letter === ' ' ? '\u00A0' : letter}
-                </span>
-            ))}
-        </span>
-    </span>
-);
-
 function App() {
     const shouldReduceMotion = useReducedMotion();
     const [emailHovered, setEmailHovered] = useState(false);
-    const [cvHovered, setCvHovered] = useState(false);
     const [linkedinHovered, setLinkedinHovered] = useState(false);
 
     // When the user prefers reduced motion, skip entrance animations entirely
@@ -223,7 +189,7 @@ function App() {
                                 <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
                                     <User className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                                 </div>
-                                <h3 className="text-3xl font-bold text-gray-900 dark:text-white">About</h3>
+                                <MaskedTitle>About</MaskedTitle>
                             </motion.div>
                             <motion.p {...item} className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
                                 <Typewriter
@@ -244,20 +210,7 @@ function App() {
                                     <Mail className="w-4 h-4" />
                                     <FlipText text="Email Me" isHovered={emailHovered} />
                                 </a>
-                                <PDFDownloadLink
-                                    document={<CVDocument />}
-                                    fileName="Edgar_Martinez_CV.pdf"
-                                    className="flex items-center gap-2 px-5 py-2.5 bg-transparent border border-blue-400/30 text-slate-700 dark:text-slate-300 rounded-xl transition-all duration-200 hover:border-blue-400/70 hover:text-blue-400 hover:bg-blue-400/5 cursor-pointer font-medium"
-                                    onMouseEnter={() => setCvHovered(true)}
-                                    onMouseLeave={() => setCvHovered(false)}
-                                >
-                                    {({ loading }) => (
-                                        <>
-                                            <Download className="w-4 h-4" />
-                                            <FlipText text={loading ? 'Loading...' : 'Download CV'} isHovered={cvHovered} />
-                                        </>
-                                    )}
-                                </PDFDownloadLink>
+                                <DownloadCVButton />
                                 <a
                                     href="https://www.linkedin.com/in/edgar-mart%C3%ADnez-oliva-1ba46b225/"
                                     target="_blank"
@@ -287,7 +240,7 @@ function App() {
                             <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
                                 <Zap className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                             </div>
-                            <h3 className="text-3xl font-bold text-gray-900 dark:text-white">Digital Transformation Background</h3>
+                            <MaskedTitle>Digital Transformation Background</MaskedTitle>
                         </motion.div>
                         <motion.p {...item} className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
                             Driving digital transformation through data-driven insights and automation. Specialized in implementing comprehensive data solutions through Excel automations (Macros, Power Query) and Power BI dashboards. Expert in transforming business processes with automated workflows using Power Automate and Python APIs. Proven track record of leveraging AI and advanced analytics to optimize business operations, streamline workflows, and deliver measurable results across marketing and operations.
@@ -303,14 +256,13 @@ function App() {
                         <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
                             <Briefcase className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                         </div>
-                        <h3 className="text-3xl font-bold text-gray-900 dark:text-white">Experience</h3>
+                        <MaskedTitle>Experience</MaskedTitle>
                     </motion.div>
 
-                    <div className="space-y-6">
+                    <div className="stage-focus space-y-6">
                         {experiences.map((exp, idx) => (
+                            <MaskedReveal key={idx}>
                             <motion.div
-                                key={idx}
-                                {...item}
                                 className="relative bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl rounded-xl p-6 sm:p-8 shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-slate-200/50 dark:border-white/[0.06] hover:shadow-xl transition-shadow overflow-hidden"
                             >
                                 <div className={`absolute top-0 left-0 right-0 h-[2px] rounded-t-xl bg-gradient-to-r ${exp.accent === 'blue' ? 'from-blue-500/70' : 'from-slate-400/70'} to-transparent`} />
@@ -340,6 +292,7 @@ function App() {
                                     ))}
                                 </motion.ul>
                             </motion.div>
+                            </MaskedReveal>
                         ))}
                     </div>
                 </motion.section>
@@ -352,11 +305,11 @@ function App() {
                         <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
                             <Code2 className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                         </div>
-                        <h3 className="text-3xl font-bold text-gray-900 dark:text-white">Skills</h3>
+                        <MaskedTitle>Skills</MaskedTitle>
                     </motion.div>
 
                     <motion.div
-                        className="grid grid-cols-1 md:grid-cols-2 gap-6"
+                        className="stage-focus grid grid-cols-1 md:grid-cols-2 gap-6"
                         variants={stagger}
                     >
                         {/* Digital Transformation & Data Analytics */}

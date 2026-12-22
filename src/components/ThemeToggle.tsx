@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { IconSwap } from './ui/icon-swap';
 
 export default function ThemeToggle() {
     const [isDark, setIsDark] = useState(() => {
@@ -23,14 +24,16 @@ export default function ThemeToggle() {
     return (
         <button
             onClick={() => setIsDark(!isDark)}
-            className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors"
+            className="flex p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors"
             aria-label="Toggle theme"
         >
+            <IconSwap id={isDark ? 'sun' : 'moon'}>
             {isDark ? (
                 <Sun className="w-5 h-5 text-yellow-500" />
             ) : (
                 <Moon className="w-5 h-5 text-gray-700" />
             )}
+            </IconSwap>
         </button>
     );
 }
