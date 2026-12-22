@@ -5,17 +5,17 @@ import { GlowingEffect } from './ui/glowing-effect';
 
 const cards: { title: string; icon: LucideIcon; sections: { label?: string; items: string[] }[] }[] = [
     {
-        title: 'Digital Transformation & Data Analytics',
-        icon: BarChart3,
-        sections: [
-            { items: ['Artificial Intelligence (AI)', 'Python', 'Power BI', 'Power Query', 'SQL', 'Data Analysis', 'Excel Automation', 'Data Visualization', 'AI-assisted HTML Dashboards'] },
-        ],
-    },
-    {
         title: 'Forecasting & Planning',
         icon: TrendingUp,
         sections: [
             { items: ['Demand Forecasting', 'Scenario Planning', 'Price Elasticity Analysis', 'Market Impact Assessment', 'Market Share & Competitive Analysis'] },
+        ],
+    },
+    {
+        title: 'Digital Transformation & Data Analytics',
+        icon: BarChart3,
+        sections: [
+            { items: ['Artificial Intelligence (AI)', 'Python', 'Power BI', 'Power Query', 'SQL', 'Data Analysis', 'Excel Automation', 'Data Visualization', 'AI-assisted HTML Dashboards'] },
         ],
     },
     {
