@@ -42,7 +42,7 @@ const experiences = [
     {
         company: 'British American Tobacco | Accenture Acquisition',
         period: 'February 2025 - February 2026',
-        role: 'Marketing Materials Project Manager',
+        role: 'Marketing Material Management Sr. Analyst',
         accent: 'blue' as const,
         bullets: [
             'Responsible for the execution of POS marketing materials for the operations field with over 300K stores in North America.',

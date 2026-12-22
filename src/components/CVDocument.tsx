@@ -175,7 +175,7 @@ const CVDocument = () => (
                 <View style={styles.jobContainer}>
                     <View style={styles.jobHeader}>
                         <View>
-                            <Text style={styles.jobTitle}>Marketing Materials Project Manager</Text>
+                            <Text style={styles.jobTitle}>Marketing Material Management Sr. Analyst</Text>
                             <Text style={styles.company}>British American Tobacco | Accenture Acquisition</Text>
                         </View>
                         <Text style={styles.date}>Feb 2025 - Feb 2026</Text>
