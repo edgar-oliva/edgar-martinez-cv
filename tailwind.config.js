@@ -9,6 +9,11 @@ export default {
     	extend: {
     		fontFamily: {
     			sans: [
+    				'Overpass',
+    				'sans-serif'
+    			],
+    			// Contact and CV buttons
+    			inter: [
     				'Inter',
     				'sans-serif'
     			]

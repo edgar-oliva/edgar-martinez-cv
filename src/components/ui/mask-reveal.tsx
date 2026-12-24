@@ -7,7 +7,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function MaskedTitle({ children }: { children: ReactNode }) {
     const reduced = useReducedMotion();
     return (
-        <h3 className="text-3xl font-bold text-gray-900 dark:text-white overflow-hidden pb-1 -mb-1">
+        <h3 className="text-3xl font-extrabold text-gray-900 dark:text-white overflow-hidden pb-1 -mb-1">
             <motion.span
                 className="block"
                 variants={reduced ? undefined : { hidden: { y: '115%' }, show: { y: 0 } }}

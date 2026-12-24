@@ -1,8 +1,10 @@
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { useState } from 'react';
-import { Mail, Linkedin, Briefcase, Code2, User, Zap, ChevronDown } from 'lucide-react';
+import { Mail, Linkedin, ChevronDown } from 'lucide-react';
+import { Briefcase, Cpu, User, Wrench } from '@phosphor-icons/react';
 import DownloadCVButton from './components/DownloadCVButton';
 import Navigation from './components/Navigation';
+import SectionIcon from './components/SectionIcon';
 import SkillsCarousel from './components/SkillsCarousel';
 import { FlipText } from './components/ui/flip-text';
 import { MaskedReveal, MaskedTitle } from './components/ui/mask-reveal';
@@ -118,7 +120,7 @@ function App() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, ease: 'easeOut' }}
                     >
-                        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                             Edgar Martínez
                         </h1>
                         <motion.h2
@@ -187,9 +189,7 @@ function App() {
                         <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-blue-500/10 to-transparent rounded-bl-full pointer-events-none" />
                         <div className="relative space-y-6">
                             <motion.div {...item} className="flex items-center gap-3 mb-2">
-                                <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-                                    <User className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-                                </div>
+                                <SectionIcon icon={User} />
                                 <MaskedTitle>About</MaskedTitle>
                             </motion.div>
                             <motion.p {...item} className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
@@ -201,7 +201,7 @@ function App() {
                                     initialDelay={400}
                                 />
                             </motion.p>
-                            <motion.div {...item} className="flex flex-wrap gap-4 pt-2">
+                            <motion.div {...item} className="font-inter flex flex-wrap gap-4 pt-2">
                                 <a
                                     href="mailto:adrian_0698@hotmail.com"
                                     className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition-all shadow-md hover:shadow-blue-500/25 cursor-pointer font-medium"
@@ -238,9 +238,7 @@ function App() {
                     >
                         <GlowingEffect disabled={false} spread={40} blur={0} borderWidth={2} />
                         <motion.div {...item} className="flex items-center gap-3 mb-6">
-                            <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-                                <Zap className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-                            </div>
+                            <SectionIcon icon={Cpu} />
                             <MaskedTitle>Digital Transformation Background</MaskedTitle>
                         </motion.div>
                         <motion.p {...item} className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
@@ -254,9 +252,7 @@ function App() {
                 {/* ── Experience ─────────────────────────────────────────── */}
                 <motion.section id="experience" className="scroll-mt-20 space-y-8" {...sectionMotion}>
                     <motion.div {...item} className="flex items-center gap-3">
-                        <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-                            <Briefcase className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-                        </div>
+                        <SectionIcon icon={Briefcase} />
                         <MaskedTitle>Experience</MaskedTitle>
                     </motion.div>
 
@@ -303,9 +299,7 @@ function App() {
                 {/* ── Skills ─────────────────────────────────────────────── */}
                 <motion.section id="skills" className="scroll-mt-20 space-y-8" {...sectionMotion}>
                     <motion.div {...item} className="flex items-center gap-3">
-                        <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-                            <Code2 className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-                        </div>
+                        <SectionIcon icon={Wrench} />
                         <MaskedTitle>Skills</MaskedTitle>
                     </motion.div>
 

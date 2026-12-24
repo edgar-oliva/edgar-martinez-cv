@@ -1,9 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#1d4ed8;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#334155;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  <text x="50%" y="50%" font-family="Inter, system-ui, sans-serif" font-weight="bold" font-size="350" fill="url(#grad)" text-anchor="middle" dy=".35em">EM</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-width="3.4">
+  <style>svg{stroke:#2563eb}@media(prefers-color-scheme:dark){svg{stroke:#60a5fa}}</style>
+  <path d="M13 8.700H4.700v16.600H13M4.700 17H11.500"/>
+  <path d="M17 27V12l5.500 7L28.300 7v20" stroke-linejoin="round"/>
 </svg>
