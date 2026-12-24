@@ -24,7 +24,7 @@ This document captures the design decisions, UI patterns, and styling convention
 
 ### Headings
 - **Main Title**: `text-4xl sm:text-5xl lg:text-6xl font-bold` with gradient text effect
-- **Section Titles**: `text-3xl font-extrabold`
+- **Section Titles**: `text-3xl font-bold`
 - **Job Titles**: `text-xl sm:text-2xl font-bold`
 - **Job Positions**: `text-lg font-semibold italic` (italicized for distinction)
 
@@ -42,8 +42,10 @@ This document captures the design decisions, UI patterns, and styling convention
 ```tsx
 <section id="section-name" className="scroll-mt-20 space-y-8">
   <div className="flex items-center gap-3">
-    <SectionIcon icon={Icon} /> {/* icon from @phosphor-icons/react */}
-    <MaskedTitle>Section Title</MaskedTitle>
+    <div className="p-2 bg-[color]-100 dark:bg-[color]-900/30 rounded-lg">
+      <Icon className="w-6 h-6 text-[color]-600 dark:text-[color]-400" />
+    </div>
+    <h3 className="text-3xl font-bold text-gray-900 dark:text-white">Section Title</h3>
   </div>
   {/* Section content */}
 </section>
@@ -186,8 +188,7 @@ Fixed geometric shapes for visual interest:
 ## Icons
 
 ### Library
-- **@phosphor-icons/react** (duotone, through `SectionIcon`) for sections and skill cards
-- **lucide-react** for buttons and controls
+- **lucide-react** for all icons
 - Consistent sizing: `w-6 h-6` for section headers, `w-4 h-4` for inline icons
 
 ### Current Icons

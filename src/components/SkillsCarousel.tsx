@@ -1,28 +1,26 @@
 import { useState, type KeyboardEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { ChartBar, ChartLineUp, SquaresFour, type Icon } from '@phosphor-icons/react';
-import SectionIcon from './SectionIcon';
+import { BarChart3, Boxes, ChevronLeft, ChevronRight, TrendingUp, type LucideIcon } from 'lucide-react';
 import { GlowingEffect } from './ui/glowing-effect';
 
-const cards: { title: string; icon: Icon; sections: { label?: string; items: string[] }[] }[] = [
+const cards: { title: string; icon: LucideIcon; sections: { label?: string; items: string[] }[] }[] = [
     {
         title: 'Forecasting & Planning',
-        icon: ChartLineUp,
+        icon: TrendingUp,
         sections: [
             { items: ['Demand Forecasting', 'Scenario Planning', 'Price Elasticity Analysis', 'Market Impact Assessment', 'Market Share & Competitive Analysis'] },
         ],
     },
     {
         title: 'Digital Transformation & Data Analytics',
-        icon: ChartBar,
+        icon: BarChart3,
         sections: [
             { items: ['Artificial Intelligence (AI)', 'Python', 'Power BI', 'Power Query', 'SQL', 'Data Analysis', 'Excel Automation', 'Data Visualization', 'AI-assisted HTML Dashboards'] },
         ],
     },
     {
         title: 'Tools, Platforms & Languages',
-        icon: SquaresFour,
+        icon: Boxes,
         sections: [
             { label: 'Tools & Platforms', items: ['Salesforce', 'SAP', 'Kinaxis', 'MicroStrategy'] },
             { label: 'Languages', items: ['English (C2)', 'Spanish (Native)'] },
@@ -62,7 +60,7 @@ export default function SkillsCarousel() {
                     else if (offset.x > 60 || velocity.x > 400) move(-1);
                 }}
             >
-                {cards.map(({ title, icon, sections }, i) => {
+                {cards.map(({ title, icon: Icon, sections }, i) => {
                     const slot = slotOf(i, active);
                     const centre = slot === 0;
                     // This card changes sides: jump there unseen and fade in, instead of crossing behind the others
@@ -92,8 +90,8 @@ export default function SkillsCarousel() {
                             onTap={() => !centre && goTo(i)}
                         >
                             <GlowingEffect disabled={!centre} spread={30} blur={0} borderWidth={1} />
-                            <div className="mb-5 ml-1">
-                                <SectionIcon icon={icon} size="lg" />
+                            <div className="w-12 h-12 mb-5 rounded-xl bg-gradient-to-br from-blue-600 to-slate-700 flex items-center justify-center shadow-md">
+                                <Icon className="w-6 h-6 text-white" />
                             </div>
                             <h4 className="font-bold text-gray-900 dark:text-white text-xl mb-4">{title}</h4>
                             {sections.map(({ label, items }, n) => (
